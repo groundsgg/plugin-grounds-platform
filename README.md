@@ -13,7 +13,7 @@ Reads env vars set by [grounds-forge][forge]'s deploy renderer:
 | `GROUNDS_PROJECT_ID` | Project the workload belongs to. |
 | `GROUNDS_PROJECT_NAME` | Used for the project-aware MOTD. |
 | `GROUNDS_APP_NAME` | Deployment name used for app-scoped platform APIs. |
-| `GROUNDS_PUSH_ID` | Push identity used to scope command leases to the running workload version. |
+| `GROUNDS_PUSH_ID` | Optional Push identity that scopes command leases to the running workload version. Bundle workloads omit it. |
 | `GROUNDS_FORGE_URL` | In-cluster URL the plugin polls for platform updates. |
 | `GROUNDS_TOKEN` | Workload-scoped service-account token. Mounted from a K8s Secret, never logged. |
 
@@ -28,8 +28,10 @@ When the required platform context is set the plugin:
    the Paper console, and posts the execution result back to Forge.
 
 When the base platform env vars are missing the plugin logs one WARN line and
-stays inert — the user's gameplay is unaffected. Command polling is disabled
-separately when `GROUNDS_PUSH_ID` or `GROUNDS_TOKEN` is missing.
+stays inert — the user's gameplay is unaffected. Command polling requires
+`GROUNDS_TOKEN`. `GROUNDS_PUSH_ID` is optional: pushed workloads lease only
+commands for their Push, while bundle workloads omit it and lease only
+bundle-managed commands without a Push ID.
 
 ## Build
 
