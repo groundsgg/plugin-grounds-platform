@@ -80,7 +80,7 @@ class PlatformCommandClient(
             "/v1/platform/deployments/${encode(env.deploymentName)}/commands/lease",
             buildList {
                 add("projectId=${encode(env.projectId)}")
-                add("pushId=${encode(env.pushId)}")
+                env.pushId?.let { add("pushId=${encode(it)}") }
                 add("waitMs=25000")
             },
         )
