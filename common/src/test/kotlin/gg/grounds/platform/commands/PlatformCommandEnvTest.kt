@@ -2,7 +2,6 @@ package gg.grounds.platform.commands
 
 import gg.grounds.platform.PlatformEnv
 import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 
 class PlatformCommandEnvTest {
@@ -36,7 +35,7 @@ class PlatformCommandEnvTest {
     }
 
     @Test
-    fun `env is disabled when push id is missing`() {
+    fun `env is enabled for a bundle workload without a push id`() {
         val env =
             platformCommandEnv(
                 platformEnv =
@@ -48,12 +47,16 @@ class PlatformCommandEnvTest {
                     ),
                 token = "token-1",
             )
-                as PlatformCommandEnv.Disabled
-
-        assertEquals(PlatformCommandDisabledReason.MISSING_PUSH_ID, env.reason)
-        assertEquals("project-1", env.projectId)
-        assertEquals("survival", env.appName)
-        assertNull(env.pushId)
+        assertEquals(
+            PlatformCommandEnv.Enabled(
+                forgeUrl = "https://forge.example",
+                projectId = "project-1",
+                appName = "survival",
+                pushId = null,
+                token = "token-1",
+            ),
+            env,
+        )
     }
 
     @Test

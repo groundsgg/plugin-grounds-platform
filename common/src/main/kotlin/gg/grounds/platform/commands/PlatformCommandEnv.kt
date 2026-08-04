@@ -8,7 +8,7 @@ sealed class PlatformCommandEnv {
         val projectId: String,
         val appName: String,
         val deploymentName: String = appName,
-        val pushId: String,
+        val pushId: String?,
         val token: String,
     ) : PlatformCommandEnv() {
         override fun toString(): String =
@@ -24,8 +24,7 @@ sealed class PlatformCommandEnv {
 }
 
 enum class PlatformCommandDisabledReason(val logValue: String) {
-    MISSING_PUSH_ID("missing_push_id"),
-    MISSING_TOKEN("missing_token"),
+    MISSING_TOKEN("missing_token")
 }
 
 fun platformCommandEnv(platformEnv: PlatformEnv, token: String?): PlatformCommandEnv =
@@ -36,14 +35,6 @@ private fun platformCommandEnvInternal(
     token: String?,
 ): PlatformCommandEnv {
     val pushId = platformEnv.pushId
-    if (pushId.isNullOrBlank()) {
-        return PlatformCommandEnv.Disabled(
-            reason = PlatformCommandDisabledReason.MISSING_PUSH_ID,
-            projectId = platformEnv.projectId,
-            appName = platformEnv.appName,
-            pushId = pushId,
-        )
-    }
     if (token.isNullOrBlank()) {
         return PlatformCommandEnv.Disabled(
             reason = PlatformCommandDisabledReason.MISSING_TOKEN,
@@ -57,7 +48,7 @@ private fun platformCommandEnvInternal(
         projectId = platformEnv.projectId,
         appName = platformEnv.appName,
         deploymentName = platformEnv.resourceName,
-        pushId = pushId,
+        pushId = pushId?.takeIf { it.isNotBlank() },
         token = token,
     )
 }
