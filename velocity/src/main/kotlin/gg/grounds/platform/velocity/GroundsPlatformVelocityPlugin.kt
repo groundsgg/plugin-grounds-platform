@@ -11,6 +11,7 @@ import com.velocitypowered.api.plugin.Plugin
 import com.velocitypowered.api.proxy.ProxyServer
 import com.velocitypowered.api.util.Favicon
 import gg.grounds.BuildInfo
+import gg.grounds.i18n.Translations
 import gg.grounds.platform.PlatformEnv
 import gg.grounds.platform.commands.PlatformCommandLogger
 import gg.grounds.platform.commands.PlatformCommandPoller
@@ -61,6 +62,8 @@ import org.slf4j.Logger
 class GroundsPlatformVelocityPlugin
 @Inject
 constructor(private val proxy: ProxyServer, private val logger: Logger) {
+    private val messages =
+        Translations.forBundle("gg.grounds.platform.messages", javaClass.classLoader)
 
     // null until the first successful whitelist sync → the login gate fails
     // open until then, and stays open forever when whitelisting is disabled.
@@ -152,7 +155,9 @@ constructor(private val proxy: ProxyServer, private val logger: Logger) {
         if (uuid !in snapshot) {
             event.result =
                 ComponentResult.denied(
-                    Component.text("You are not whitelisted on this server.", NamedTextColor.RED)
+                    messages
+                        .render(PlatformMessage.NOT_WHITELISTED, event.player)
+                        .color(NamedTextColor.RED)
                 )
             logger.info(
                 "Whitelist denied login (uuid={}, username={})",
