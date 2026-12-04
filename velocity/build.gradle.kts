@@ -2,13 +2,25 @@ import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
 
 plugins { id("gg.grounds.velocity-conventions") }
 
+repositories {
+    maven {
+        url = uri("https://maven.pkg.github.com/groundsgg/*")
+        credentials {
+            username = providers.gradleProperty("github.user").get()
+            password = providers.gradleProperty("github.token").get()
+        }
+    }
+}
+
 dependencies {
     implementation(project(":common"))
+    implementation("gg.grounds:library-i18n:0.5.0")
 
     testCompileOnly("com.velocitypowered:velocity-api:3.5.0-SNAPSHOT")
     testImplementation("org.junit.jupiter:junit-jupiter:5.11.3")
     testRuntimeOnly("com.velocitypowered:velocity-api:3.5.0-SNAPSHOT")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testRuntimeOnly("net.kyori:adventure-text-minimessage:4.17.0")
 }
 
 tasks.named<ShadowJar>("shadowJar") {
