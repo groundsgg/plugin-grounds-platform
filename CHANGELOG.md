@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.2](https://github.com/groundsgg/plugin-grounds-platform/compare/v0.6.1...v0.6.2) (2026-12-04)
+
+
+### Bug Fixes
+
+* localize whitelist denial feedback ([#29](https://github.com/groundsgg/plugin-grounds-platform/issues/29)) ([9875a8c](https://github.com/groundsgg/plugin-grounds-platform/commit/9875a8c016a62b54054e0d20154208b707a48aea))
+
 ## [0.6.1](https://github.com/groundsgg/plugin-grounds-platform/compare/v0.6.0...v0.6.1) (2026-08-04)
 
 
